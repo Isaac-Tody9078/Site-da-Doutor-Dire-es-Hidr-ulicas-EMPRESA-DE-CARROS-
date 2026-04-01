@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --vermelho:   #000000;
+      --vermelho-escuro: #000000;
+      --ouro:       #d4a017;
+      --ouro-claro: #f0c84a;
+      --chumbo:     #1a1a1a;
+      --grafite:    #2d2d2d;
+      --cinza:      #4a4a4a;
+      --bege:       #f5f0e8;
+      --branco:     #ffffff;
+      --sombra:     0 4px 30px rgba(0,0,0,0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Serif 4', serif;
+      background: var(--chumbo);
+      color: var(--branco);
+      overflow-x: hidden;
+    }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      background: var(--vermelho-escuro);
+      text-align: center;
+      padding: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      color: var(--ouro-claro);
+    }
+
+    /* ─── HERO ─── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--chumbo);
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(192,18,14,0.18) 0%, transparent 70%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(255,255,255,0.015) 40px,
+          rgba(255,255,255,0.015) 41px
+        );
+      z-index: 0;
+    }
+
+    .gear-bg {
+      position: absolute;
+      font-size: 28rem;
+      opacity: 0.04;
+      right: -6rem;
+      top: -4rem;
+      animation: spin 60s linear infinite;
+      z-index: 0;
+      user-select: none;
+    }
+    .gear-bg2 {
+      position: absolute;
+      font-size: 18rem;
+      opacity: 0.04;
+      left: -4rem;
+      bottom: 2rem;
+      animation: spin 40s linear infinite reverse;
+      z-index: 0;
+      user-select: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .logo-icon {
+      font-size: 5rem;
+      line-height: 1;
+      margin-bottom: 0.6rem;
+      filter: drop-shadow(0 0 18px rgba(212,160,23,0.5));
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 0.95;
+      color: var(--branco);
+    }
+    h1 span {
+      color: var(--vermelho);
+      display: block;
+    }
+
+    .hero-sub {
+      font-family: 'Source Serif 4', serif;
+      font-weight: 300;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.65);
+      margin: 1rem 0 2rem;
+      letter-spacing: 0.05em;
+    }
+
+    .cidade {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      color: var(--ouro);
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--vermelho);
+      color: var(--branco);
+      border: 2px solid var(--vermelho);
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    }
+    .btn-primary:hover {
+      background: var(--vermelho-escuro);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(192,18,14,0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ouro);
+      border: 2px solid var(--ouro);
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 36px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    }
+    .btn-secondary:hover {
+      background: var(--ouro);
+      color: var(--chumbo);
+      transform: translateY(-2px);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.3);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-family: 'Oswald', sans-serif;
+      animation: bounce 2s ease-in-out infinite;
+      z-index: 1;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: var(--vermelho);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .stat-item {
+      padding: 1.5rem 3rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.2);
+      flex: 1;
+      min-width: 160px;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--ouro-claro);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      margin-top: 4px;
+      font-family: 'Oswald', sans-serif;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 5rem 2rem; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--vermelho);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .section-line {
+      width: 60px;
+      height: 3px;
+      background: var(--vermelho);
+      margin: 1rem auto 0;
+    }
+
+    /* ─── ABOUT ─── */
+    #sobre {
+      background: var(--grafite);
+      position: relative;
+      overflow: hidden;
+    }
+    #sobre::before {
+      content: '⚙';
+      position: absolute;
+      font-size: 30rem;
+      opacity: 0.025;
+      right: -5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .sobre-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .sobre-text h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--ouro);
+    }
+    .sobre-text p {
+      font-weight: 300;
+      font-size: 1rem;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 1rem;
+    }
+    .sobre-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .sobre-card {
+      background: var(--chumbo);
+      border-left: 4px solid var(--vermelho);
+      padding: 1.2rem 1.5rem;
+    }
+    .sobre-card strong {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      color: var(--ouro-claro);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .sobre-card span {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ─── SERVICES ─── */
+    #servicos {
+      background: var(--chumbo);
+    }
+    .servicos-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+    .servico-card {
+      background: var(--grafite);
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .servico-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--vermelho);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s;
+    }
+    .servico-card:hover::before { transform: scaleY(1); }
+    .servico-card:hover {
+      border-color: rgba(216, 203, 15, 0.582);
+      transform: translateY(-4px);
+      box-shadow: var(--sombra);
+    }
+    .servico-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .servico-titulo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.6rem;
+      color: var(--branco);
+    }
+    .servico-desc {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+    .servico-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+    .servico-tempo { color: var(--ouro); }
+    .servico-garantia { color: rgba(255,255,255,0.4); }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.ativo { display: flex; }
+    .modal {
+      background: var(--grafite);
+      border: 1px solid rgba(192,18,14,0.4);
+      max-width: 620px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      position: relative;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: rgba(255,255,255,0.4);
+      transition: color 0.2s;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+    .modal-close:hover { color: var(--vermelho); }
+    .modal-icon { font-size: 3rem; margin-bottom: 0.8rem; display: block; }
+    .modal-titulo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--branco);
+      margin-bottom: 0.4rem;
+    }
+    .modal-sub {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.8rem;
+      font-style: italic;
+    }
+    .etapas-titulo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--vermelho);
+      margin-bottom: 1rem;
+    }
+    .etapas-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-bottom: 1.8rem;
+    }
+    .etapas-lista li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+    }
+    .etapa-num {
+      background: var(--vermelho);
+      color: var(--branco);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      min-width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+    }
+    .modal-tempo { color: var(--ouro); }
+    .modal-garantia { color: rgba(255,255,255,0.45); }
+
+    /* ─── HOW IT WORKS ─── */
+    #como-funciona {
+      background: var(--grafite);
+    }
+    .processo-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .processo-grid::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 10%;
+      width: 80%;
+      height: 2px;
+      background: linear-gradient(to right, var(--vermelho), var(--ouro));
+      z-index: 0;
+    }
+    .processo-step {
+      text-align: center;
+      padding: 0 1.5rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+    .step-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--chumbo);
+      border: 3px solid var(--vermelho);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 1.2rem;
+      transition: all 0.3s;
+    }
+    .processo-step:hover .step-circle {
+      background: var(--vermelho);
+      transform: scale(1.1);
+    }
+    .step-titulo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+      color: var(--ouro-claro);
+    }
+    .step-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+
+    /* ─── DEPOIMENTOS ─── */
+    #depoimentos {
+      background: var(--chumbo);
+    }
+    .depoimentos-grid {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .depoimento-card {
+      background: var(--grafite);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 1.8rem;
+      position: relative;
+    }
+    .depoimento-card::before {
+      content: '"';
+      font-family: Georgia, serif;
+      font-size: 5rem;
+      color: var(--vermelho);
+      opacity: 0.3;
+      position: absolute;
+      top: 0.2rem;
+      left: 1.2rem;
+      line-height: 1;
+    }
+    .depoimento-texto {
+      font-style: italic;
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 1rem;
+      margin-top: 1.5rem;
+    }
+    .depoimento-nome {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ouro);
+    }
+    .estrelas { color: var(--ouro); font-size: 0.85rem; margin-bottom: 0.3rem; }
+
+    /* ─── CONTATO ─── */
+    #contato {
+      background: var(--grafite);
+    }
+    .contato-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contato-info h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      color: var(--ouro);
+    }
+    .contato-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      align-items: flex-start;
+    }
+    .contato-item-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .contato-item-text strong {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--vermelho);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .contato-item-text span {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+    .contato-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .form-group label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .form-group input,
+    .form-group textarea {
+      background: var(--chumbo);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--branco);
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.95rem;
+      padding: 12px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--vermelho);
+    }
+    .form-group textarea { height: 110px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0f0f0f;
+      text-align: center;
+      padding: 2rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      border-top: 2px solid var(--vermelho);
+    }
+    footer span { color: var(--vermelho); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(26,26,26,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(192,18,14,0.3);
+      transform: translateY(-100%);
+      transition: transform 0.4s ease;
+    }
+    nav.visivel { transform: translateY(0); }
+    .nav-brand {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--branco);
+      text-decoration: none;
+    }
+    .nav-brand span { color: var(--vermelho); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ouro); }
+
+    /* ─── WHATSAPP BTN ─── */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 200;
+      background: #25d366;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 62px;
+      height: 62px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.7);
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 4px 30px rgba(37,211,102,0.85); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .sobre-grid,
+      .contato-wrapper { grid-template-columns: 1fr; }
+      .processo-grid::before { display: none; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-brand">Doutor <span>Direções</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#como-funciona">Como Funciona</a></li>
+    <li><a href="#depoimentos">Clientes</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- TOPBAR -->
+<div class="topbar">📍 Lavras, MG &nbsp;|&nbsp; ☎ (35) 9 9902-8582 &nbsp;|&nbsp; ⏰ Seg–Sex 7h–18h · Sáb 7h–12h</div>
+
+<!-- HERO -->
+<header id="inicio">
+  <div class="hero-bg"></div>
+  <div class="gear-bg">⚙</div>
+  <div class="gear-bg2">⚙</div>
+  <div class="hero-content">
+    <img src="{{ url_for('static', filename='img/Logo.jpeg') }}" alt="Logo" style="width: 800px;">
+    <p class="cidade">📍 Lavras — Minas Gerais</p>
+    <div class="hero-ctas">
+      <a href="#servicos" class="btn-primary">Ver Serviços</a>
+      <a href="#contato" class="btn-secondary">Falar Conosco</a>
+    </div>
+  </div>
+  <div class="scroll-hint">▼ &nbsp; Role para baixo</div>
+</header>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">+15</div>
+    <div class="stat-label">Anos de Experiência</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">+3.000</div>
+    <div class="stat-label">Veículos Reparados</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">12 m</div>
+    <div class="stat-label">Garantia nos Reparos</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Clientes Satisfeitos</div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-grid">
+    <div class="sobre-text">
+      <h2>Quem Somos</h2>
+      <p>
+        Há mais de 0 anos em Lavras, o <strong>Doutor Direções Hidráulicas</strong> é referência regional em diagnóstico e reparo de sistemas de direção. Nossa oficina é equipada com bancada hidráulica de alta pressão, ferramental específico e peças de procedência garantida.
+      </p>
+      <p>
+        Atendemos todos os tipos de veículos leves: carros populares, sedans, SUVs e utilitários. Nosso compromisso é resolver o problema na raiz — sem gambiarras, sem suposições.
+      </p>
+      <a href="#contato" class="btn-primary" style="margin-top:1rem; display:inline-block;">Agendar Visita</a>
+    </div>
+    <div class="sobre-cards">
+      <div class="sobre-card">
+        <strong>🏆 Técnicos Certificados</strong>
+        <span>Especialistas com treinamento em sistemas hidráulicos automotivos</span>
+      </div>
+      <div class="sobre-card">
+        <strong>🔩 Peças Originais</strong>
+        <span>Usamos apenas peças de procedência com nota fiscal e garantia</span>
+      </div>
+      <div class="sobre-card">
+        <strong>📋 Orçamento </strong>
+        <span>Diagnóstico e orçamento claro antes do serviço</span>
+      </div>
+      <div class="sobre-card">
+        <strong>🛡️ Garantia Escrita</strong>
+        <span>Todos os serviços têm garantia documentada de 6 a 12 meses</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-header">
+    <p class="section-label">O que fazemos</p>
+    <h2 class="section-title">Nossos Serviços</h2>
+    <div class="section-line"></div>
+    <p style="color:rgba(255,255,255,0.45); font-size:0.9rem; margin-top:1rem; font-style:italic;">
+      Clique em qualquer serviço para ver o processo detalhado passo a passo
+    </p>
+  </div>
+  <div class="servicos-grid">
+    {% for s in servicos %}
+    <div class="servico-card" onclick="abrirModal({{ s.id }})">
+      <span class="servico-icon">{{ s.icone }}</span>
+      <div class="servico-titulo">{{ s.titulo }}</div>
+      <div class="servico-desc">{{ s.descricao }}</div>
+      <div class="servico-meta">
+        <span class="servico-tempo">⏱ {{ s.tempo }}</span>
+        <span class="servico-garantia">{{ s.garantia }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="section-header">
+    <p class="section-label">Processo</p>
+    <h2 class="section-title">Como Trabalhamos</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="processo-grid">
+    <div class="processo-step">
+      <div class="step-circle">📞</div>
+      <div class="step-titulo">1. Agendamento</div>
+      <div class="step-desc">Você liga ou manda mensagem. Agendamos o melhor horário para você.</div>
+    </div>
+    <div class="processo-step">
+      <div class="step-circle">🔍</div>
+      <div class="step-titulo">2. Diagnóstico</div>
+      <div class="step-desc">Avaliação completa do sistema: bomba, caixa, mangueiras e fluido.</div>
+    </div>
+    <div class="processo-step">
+      <div class="step-circle">📋</div>
+      <div class="step-titulo">3. Orçamento</div>
+      <div class="step-desc">Orçamento claro e detalhado. Nada é feito sem sua aprovação.</div>
+    </div>
+    <div class="processo-step">
+      <div class="step-circle">🔧</div>
+      <div class="step-titulo">4. Reparo</div>
+      <div class="step-desc">Execução por técnicos especializados com peças de qualidade.</div>
+    </div>
+    <div class="processo-step">
+      <div class="step-circle">✅</div>
+      <div class="step-titulo">5. Teste Final</div>
+      <div class="step-desc">Test-drive e verificação completa antes da entrega do veículo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="section-header">
+    <p class="section-label">Quem nos recomenda</p>
+    <h2 class="section-title">O Que Dizem Nossos Clientes</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="depoimentos-grid">
+    {% for d in depoimentos %}
+    <div class="depoimento-card">
+      <div class="estrelas">{% for i in range(d.nota) %}⭐{% endfor %}</div>
+      <p class="depoimento-texto">{{ d.texto }}</p>
+      <div class="depoimento-nome">— {{ d.nome }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-header">
+    <p class="section-label">Fale conosco</p>
+    <h2 class="section-title">Entre em Contato</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contato-wrapper">
+    <div class="contato-info">
+      <h3>Agende sua visita</h3>
+      <div class="contato-item">
+        <span class="contato-item-icon">📍</span>
+        <div class="contato-item-text">
+          <strong>Endereço</strong>
+          <span>Rua das Oficinas, 450<br>Centro — Lavras, MG<br>CEP 37200-000</span>
+        </div>
+      </div>
+      <div class="contato-item">
+        <span class="contato-item-icon">📱</span>
+        <div class="contato-item-text">
+          <strong>WhatsApp / Telefone</strong>
+          <span>(35) 9 9902-8582</span>
+        </div>
+      </div>
+      <div class="contato-item">
+        <span class="contato-item-icon">⏰</span>
+        <div class="contato-item-text">
+          <strong>Horário de Atendimento</strong>
+          <span>Segunda a Sexta: 8h às 18h</span>
+        </div>
+      </div>
+      <div class="contato-item">
+        <span class="contato-item-icon">📧</span>
+        <div class="contato-item-text">
+          <strong>E-mail</strong>
+          <span>doutordirecoeshidraulicas@outlook.com</span>
+        </div>
+      </div>
+    </div>
+    <form class="contato-form" onsubmit="enviarFormulario(event)">
+      <div class="form-group">
+        <label>Seu nome</label>
+        <input type="text" placeholder="João da Silva" required />
+      </div>
+      <div class="form-group">
+        <label>Telefone / WhatsApp</label>
+        <input type="tel" placeholder="(35) 9 0000-0000" required />
+      </div>
+      <div class="form-group">
+        <label>Veículo e problema</label>
+        <textarea placeholder="Ex: Gol 2018, direção pesada e com barulho ao virar..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Enviar Mensagem</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Doutor Direções Hidráulicas</span> — Lavras, MG &nbsp;|&nbsp; Todos os direitos reservados</p>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/5535999990000?text=Olá!%20Gostaria%20de%20um%20orçamento." target="_blank" class="whatsapp-btn" title="Falar no WhatsApp">💬</a>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="fecharModal(event)">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" onclick="fecharModalDireto()">✕</button>
+    <span class="modal-icon" id="modalIcon"></span>
+    <div class="modal-titulo" id="modalTitulo"></div>
+    <div class="modal-sub" id="modalDesc"></div>
+    <div class="etapas-titulo">▶ Processo passo a passo</div>
+    <ul class="etapas-lista" id="modalEtapas"></ul>
+    <div class="modal-footer">
+      <span class="modal-tempo" id="modalTempo"></span>
+      <span class="modal-garantia" id="modalGarantia"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const servicos = {{ servicos | tojson }};
+
+  // NAV show on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('visivel', window.scrollY > 80);
+  });
+
+  // Modal
+  function abrirModal(id) {
+    const s = servicos.find(x => x.id === id);
+    if (!s) return;
+    document.getElementById('modalIcon').textContent = s.icone;
+    document.getElementById('modalTitulo').textContent = s.titulo;
+    document.getElementById('modalDesc').textContent = s.descricao;
+    document.getElementById('modalTempo').textContent = '⏱ ' + s.tempo;
+    document.getElementById('modalGarantia').textContent = s.garantia;
+    const ul = document.getElementById('modalEtapas');
+    ul.innerHTML = s.etapas.map((e, i) =>
+      `<li><span class="etapa-num">${i+1}</span><span>${e}</span></li>`
+    ).join('');
+    document.getElementById('modalOverlay').classList.add('ativo');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function fecharModal(e) {
+    if (e.target.id === 'modalOverlay') fecharModalDireto();
+  }
+  function fecharModalDireto() {
+    document.getElementById('modalOverlay').classList.remove('ativo');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') fecharModalDireto();
+  });
+
+  // Form
+  function enviarFormulario(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = '✅ Mensagem enviada!';
+    btn.style.background = '#25d366';
+    setTimeout(() => {
+      btn.textContent = 'Enviar Mensagem';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.servico-card, .depoimento-card, .processo-step, .sobre-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
